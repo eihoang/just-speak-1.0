@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustSpeak - Working Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-comments"></i> JustSpeak Prototype</h1>
+            <p class="tagline">Real-time conversation feedback</p>
+        </header>
+
+        <!-- Main Feedback Area -->
+        <div class="feedback-container">
+            <div class="status-display">
+                <div class="status-light" id="statusLight">
+                    <i class="fas fa-microphone"></i>
+                </div>
+                <h2 id="statusText">Ready to Start</h2>
+                <p class="status-subtext" id="statusDetail">Click "Start Listening" to begin</p>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Start Listening
+                </button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>
+                    <i class="fas fa-stop"></i> Stop
+                </button>
+                <button id="resetBtn" class="btn btn-reset">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <h3><i class="fas fa-um"></i> Filler Words/Phrases</h3>
+                    <p class="stat-number" id="fillerCount">0</p>
+                    <p class="stat-label">um, uh, so</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-clock"></i> Duration</h3>
+                    <p class="stat-number" id="duration">0s</p>
+                    <p class="stat-label">speaking time</p>
+                </div>
+
+            </div>
+
+            <!-- Visual Feedback Animation -->
+            <div class="animation-container">
+                <h3><i class="fas fa-film"></i> Speech Speed Visualization</h3>
+                <div class="animation-box" id="animationBox">
+                    <svg viewBox="0 0 600 200" id="speedSVG" class="speed-svg" preserveAspectRatio="xMidYMid slice">
+                        <!-- Define pattern for rolling ball -->
+                        <defs>
+                            <pattern id="ballStripes" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)">
+                                <line x1="0" y1="0" x2="0" y2="10" stroke="#7A5F5F" stroke-width="5"/>
+                            </pattern>
+                        </defs>
+                        
+                        <!-- Bumpy Road (fewer bumps) - SLOW SPEECH -->
+                        <g id="bumpySlowTerrain" class="terrain" style="display:none;">
+                            <path class="terrain-path" d="M 0 160 L 100 155 L 200 160 L 300 155 L 400 160 L 500 155 L 600 160 L 700 155 L 800 160 L 900 155 L 1000 160 L 1100 155 L 1200 160 L 1200 200 L 0 200 Z" fill="#D6B8B8" stroke="#7A5F5F" stroke-width="2"/>
+                        </g>
+                        <!-- Flat Terrain (steady) -->
+                        <g id="flatTerrain" class="terrain active">
+                            <path class="terrain-path" d="M 0 160 L 1200 160 L 1200 200 L 0 200 Z" fill="#D6B8B8" stroke="#7A5F5F" stroke-width="2"/>
+                        </g>
+                        <!-- Bumpy Road (more bumps) - FAST SPEECH -->
+                        <g id="bumpyFastTerrain" class="terrain" style="display:none;">
+                            <path class="terrain-path" d="M 0 160 L 50 153 L 100 160 L 150 153 L 200 160 L 250 153 L 300 160 L 350 153 L 400 160 L 450 153 L 500 160 L 550 153 L 600 160 L 650 153 L 700 160 L 750 153 L 800 160 L 850 153 L 900 160 L 950 153 L 1000 160 L 1050 153 L 1100 160 L 1150 153 L 1200 160 L 1200 200 L 0 200 Z" fill="#D6B8B8" stroke="#7A5F5F" stroke-width="2"/>
+                        </g>
+                        
+                        <!-- Fixed Ball in Center with visible rolling pattern -->
+                        <g id="ballGroup">
+                            <circle id="ball" cx="100" cy="145" r="15" fill="url(#ballStripes)" stroke="#7A5F5F" stroke-width="2"/>
+                        </g>
+                        
+                        <!-- Speed indicator -->
+                        <text id="speedText" x="300" y="50" text-anchor="middle" font-size="18" fill="#7A5F5F" font-weight="bold">Speed: -- WPM</text>
+                    </svg>
+                </div>
+                <div class="animation-info" id="animationInfo">Speak to see the ball respond to your pace</div>
+            </div>
+
+            <!-- Transcript -->
+            <div class="transcript-container">
+                <h3><i class="fas fa-scroll"></i> Live Transcript</h3>
+                <div class="transcript-box" id="transcript">
+                    <p class="placeholder">Your speech will appear here...</p>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> How to Test</h3>
+                <ol>
+                    <li>Click <strong>"Start Listening"</strong></li>
+                    <li><strong>Allow microphone access</strong> when prompted</li>
+                    <li>Speak naturally with some filler words: <code>"um"</code>, <code>"uh"</code>, <code>"so"</code></li>
+                    <li>Watch the feedback change in real-time!</li>
+                </ol>
+                <p class="tip"><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Try saying: <em>"So, um, I think that, uh, the prototype is working!"</em></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>JustSpeak Thesis Project • Playtest Ready • Built with HTML/CSS/JS</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
