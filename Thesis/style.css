@@ -1,0 +1,336 @@
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #EAD9D2 0%, #D6B8B8 100%);
+    color: #4A4A4A;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    background: #F5F1EA;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(80, 60, 60, 0.25);
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #D6B8B8;
+    color: #7A5F5F;
+    padding: 40px;
+    text-align: center;
+    border-bottom: 5px solid #E6C7B8;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    opacity: 0.85;
+    font-weight: 300;
+}
+
+/* ===== STATUS DISPLAY ===== */
+.status-display {
+    text-align: center;
+    padding: 40px 20px;
+    background: #F5F1EA;
+    border-bottom: 2px solid #EAD9D2;
+}
+
+.status-light {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #C5B4C4;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: white;
+    transition: all 0.5s ease;
+    box-shadow: 0 15px 35px rgba(80, 60, 60, 0.2);
+    border: 8px solid #F5F1EA;
+}
+
+.status-light.listening {
+    background: linear-gradient(135deg, #BFA6A0, #D2A59A);
+    transform: scale(1.05);
+}
+
+.status-light.filler {
+    background: linear-gradient(135deg, #E6C7B8, #D2A59A);
+    transform: scale(1.08);
+}
+
+.status-light.pause {
+    background: linear-gradient(135deg, #C5B4C4, #B8A4B8);
+}
+
+#statusText {
+    font-size: 2.2rem;
+    color: #7A5F5F;
+    margin-bottom: 10px;
+}
+
+.status-subtext {
+    font-size: 1.1rem;
+    color: #7A6F6F;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+    background: #F5F1EA;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 18px 36px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    min-width: 200px;
+    box-shadow: 0 8px 20px rgba(80, 60, 60, 0.15);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #D6B8B8;
+    color: #4A4A4A;
+}
+
+.btn-secondary {
+    background: #E6C7B8;
+    color: #4A4A4A;
+}
+
+.btn-reset {
+    background: #DDD3C3;
+    color: #4A4A4A;
+}
+
+/* ===== STATS ===== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 30px;
+    background: #F5F1EA;
+    border-top: 2px solid #EAD9D2;
+    border-bottom: 2px solid #EAD9D2;
+}
+
+.stat-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(80, 60, 60, 0.08);
+    border: 2px solid transparent;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #D6B8B8;
+}
+
+.stat-card h3 {
+    color: #6F6464;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #C5B4C4;
+}
+
+.stat-label {
+    color: #8A7F7F;
+    font-size: 0.95rem;
+}
+
+/* ===== ANIMATION FEEDBACK ===== */
+.animation-container {
+    padding: 30px;
+    background: #F5F1EA;
+    border-top: 2px solid #EAD9D2;
+    border-bottom: 2px solid #EAD9D2;
+}
+
+.animation-container h3 {
+    font-size: 1.5rem;
+    color: #4A4A4A;
+    margin-bottom: 20px;
+}
+
+.animation-box {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 20px;
+    border: 2px solid #EAD9D2;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(80, 60, 60, 0.08);
+}
+
+.speed-svg {
+    width: 100%;
+    height: 100%;
+    max-height: 220px;
+}
+
+.animation-info {
+    text-align: center;
+    color: #7A6F6F;
+    font-size: 0.95rem;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* Ball animations */
+@keyframes scrollTerrain {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-600px); }
+}
+
+@keyframes rollBall {
+    0% { transform: rotateZ(0deg); }
+    100% { transform: rotateZ(360deg); }
+}
+
+#bumpySlowTerrain .terrain-path {
+    animation: scrollTerrain 10s linear infinite;
+    animation-play-state: paused;
+}
+
+#flatTerrain .terrain-path {
+    animation: scrollTerrain 6s linear infinite;
+    animation-play-state: paused;
+}
+
+#bumpyFastTerrain .terrain-path {
+    animation: scrollTerrain 3s linear infinite;
+    animation-play-state: paused;
+}
+
+#ballGroup {
+    animation: rollBall 2s linear infinite;
+    animation-play-state: paused;
+    transform-origin: 100px 145px;
+}
+
+#ball {
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* ===== TRANSCRIPT ===== */
+.transcript-container {
+    padding: 30px;
+    background: #F5F1EA;
+}
+
+.transcript-container h3 {
+    font-size: 1.5rem;
+    color: #4A4A4A;
+    margin-bottom: 20px;
+}
+
+.transcript-box {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 25px;
+    border: 2px dashed #EAD9D2;
+    font-size: 1.1rem;
+}
+
+.transcript-box .placeholder {
+    color: #A89F94;
+}
+
+/* ===== INSTRUCTIONS ===== */
+.instructions {
+    padding: 30px;
+    background: #EAD9D2;
+    border-radius: 0 0 24px 24px;
+    border-top: 2px solid #D6B8B8;
+}
+
+.instructions h3 {
+    font-size: 1.5rem;
+    color: #7A5F5F;
+    margin-bottom: 20px;
+}
+
+.instructions li {
+    font-size: 1.1rem;
+    color: #4A4A4A;
+}
+
+.instructions code {
+    background: #C5B4C4;
+    color: white;
+}
+
+/* ===== TIP ===== */
+.tip {
+    background: #F3E5DC;
+    border-left: 5px solid #D2A59A;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.tip i {
+    color: #D2A59A;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #C5B4C4;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 0.95rem;
+}
